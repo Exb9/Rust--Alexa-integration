@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  rust-bridge:
+    build: .
+    container_name: rust_alexa_bridge
+    restart: unless-stopped
+    env_file:
+      - .env
+    # network_mode: "host" # Optional: might be needed if there are network weirdness, but usually bridge is fine.
